@@ -1,0 +1,97 @@
+{
+  "name": "@pinelabsonline/agent-toolkit",
+  "version": "0.1.0",
+  "description": "Pinelabs Agent Toolkit — integrate Pine Labs payment APIs with AI agent frameworks (OpenAI, LangChain, Vercel AI SDK)",
+  "license": "MIT",
+  "author": "Pine Labs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pinelabsonline/agent-toolkit.git"
+  },
+  "keywords": [
+    "pinelabs",
+    "payments",
+    "ai",
+    "agent",
+    "toolkit",
+    "openai",
+    "langchain",
+    "vercel-ai-sdk"
+  ],
+  "exports": {
+    "./openai": {
+      "types": "./openai/index.d.ts",
+      "require": "./openai/index.js",
+      "import": "./openai/index.mjs"
+    },
+    "./shared": {
+      "types": "./shared/index.d.ts",
+      "require": "./shared/index.js",
+      "import": "./shared/index.mjs"
+    },
+    "./langchain": {
+      "types": "./langchain/index.d.ts",
+      "require": "./langchain/index.js",
+      "import": "./langchain/index.mjs"
+    },
+    "./ai-sdk": {
+      "types": "./ai-sdk/index.d.ts",
+      "require": "./ai-sdk/index.js",
+      "import": "./ai-sdk/index.mjs"
+    }
+  },
+  "files": [
+    "openai/**/*",
+    "langchain/**/*",
+    "ai-sdk/**/*",
+    "shared/**/*",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf openai langchain ai-sdk shared",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.23.0",
+    "zod-to-json-schema": "^3.25.1"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0",
+    "@openai/agents": ">=0.1.0",
+    "ai": ">=4.0.0",
+    "openai": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    },
+    "@openai/agents": {
+      "optional": true
+    },
+    "ai": {
+      "optional": true
+    },
+    "openai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.1.31",
+    "@openai/agents": "^0.1.0",
+    "@types/node": "^22.0.0",
+    "ai": "^6.0.116",
+    "openai": "^4.80.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
