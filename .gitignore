@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Build outputs (anchored to package root, otherwise these would also match src/openai/, src/langchain/, etc.)
+/openai/
+/langchain/
+/ai-sdk/
+/anthropic/
+/shared/
+*.tsbuildinfo

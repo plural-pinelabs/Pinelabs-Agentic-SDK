@@ -1,0 +1,134 @@
+{
+  "name": "pinelabs-agent-toolkit",
+  "version": "0.2.0",
+  "description": "Pine Labs Agent Toolkit — Pine Labs payment APIs as tools for AI agent frameworks (OpenAI, LangChain, Vercel AI SDK, Anthropic Claude). Generated from the same OpenAPI spec that powers the Fern SDKs.",
+  "license": "MIT",
+  "author": "Pine Labs",
+  "homepage": "https://github.com/plural-pinelabs/Pinelabs-Agentic-SDK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plural-pinelabs/Pinelabs-Agentic-SDK.git"
+  },
+  "bugs": {
+    "url": "https://github.com/plural-pinelabs/Pinelabs-Agentic-SDK/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    "./openai": {
+      "import": {
+        "types": "./openai/index.d.ts",
+        "default": "./openai/index.js"
+      },
+      "require": {
+        "types": "./openai/index.d.cts",
+        "default": "./openai/index.cjs"
+      }
+    },
+    "./langchain": {
+      "import": {
+        "types": "./langchain/index.d.ts",
+        "default": "./langchain/index.js"
+      },
+      "require": {
+        "types": "./langchain/index.d.cts",
+        "default": "./langchain/index.cjs"
+      }
+    },
+    "./ai-sdk": {
+      "import": {
+        "types": "./ai-sdk/index.d.ts",
+        "default": "./ai-sdk/index.js"
+      },
+      "require": {
+        "types": "./ai-sdk/index.d.cts",
+        "default": "./ai-sdk/index.cjs"
+      }
+    },
+    "./anthropic": {
+      "import": {
+        "types": "./anthropic/index.d.ts",
+        "default": "./anthropic/index.js"
+      },
+      "require": {
+        "types": "./anthropic/index.d.cts",
+        "default": "./anthropic/index.cjs"
+      }
+    },
+    "./shared": {
+      "import": {
+        "types": "./shared/index.d.ts",
+        "default": "./shared/index.js"
+      },
+      "require": {
+        "types": "./shared/index.d.cts",
+        "default": "./shared/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "openai/**/*",
+    "langchain/**/*",
+    "ai-sdk/**/*",
+    "anthropic/**/*",
+    "shared/**/*",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "scripts": {
+    "generate": "node ../../scripts/generate-agent-toolkit.mjs",
+    "build": "npm run generate && tsup",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf openai langchain ai-sdk anthropic shared",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/claude-agent-sdk": ">=0.1.0",
+    "@anthropic-ai/sdk": ">=0.30.0",
+    "@langchain/core": ">=0.3.0",
+    "@openai/agents": ">=0.2.0 <0.4.0",
+    "ai": ">=4.0.0",
+    "openai": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/claude-agent-sdk": {
+      "optional": true
+    },
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "@langchain/core": {
+      "optional": true
+    },
+    "@openai/agents": {
+      "optional": true
+    },
+    "ai": {
+      "optional": true
+    },
+    "openai": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "pinelabs-node": "^0.2.0",
+    "zod": "^3.23.0",
+    "zod-to-json-schema": "^3.25.1"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "@langchain/core": "^0.3.80",
+    "@openai/agents": "^0.1.11",
+    "@types/node": "^20.12.7",
+    "ai": "^4.3.19",
+    "openai": "^4.104.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
