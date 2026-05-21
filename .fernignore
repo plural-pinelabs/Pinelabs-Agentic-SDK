@@ -1,0 +1,3 @@
+# This package is hand-written + locally codegen'd from OpenAPI;
+# Fern's own SDK generator must never overwrite it.
+*
